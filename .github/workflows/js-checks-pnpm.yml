@@ -39,7 +39,7 @@ jobs:
           echo "deps=$DEPS_HASH" >> "$GITHUB_OUTPUT"
           echo "week=$(date -u +%G-W%V)" >> "$GITHUB_OUTPUT"
         env:
-          DEPS_HASH: ${{ hashFiles('**/pnpm-lock.yaml', '**/package.json') }}
+          DEPS_HASH: ${{ hashFiles('**/pnpm-lock.yaml', '**/package.json', '**/tailwind.config.*', '**/*.css') }}
         shell: bash
       - uses: hemilabs/actions/setup-node-env@4b975d74c198afc6b2908cea6b3948f9af0d1e6f # v3.1.0
         with:
